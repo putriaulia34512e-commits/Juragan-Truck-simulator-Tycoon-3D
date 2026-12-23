@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.putriaulia34512e_commits.twa",
+        "sha256_cert_fingerprints": ["25:DC:9D:76:BF:31:D9:07:FD:BD:22:75:5B:98:74:82:BF:A5:1B:2A:DC:4F:D6:C6:B2:7E:26:AF:13:E8:98:F1"]
+      }
+    }]

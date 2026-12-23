@@ -6152,6 +6152,11 @@ const FASTSEL='#walkBtns [data-a],#ctx [data-a],#sigs [data-a],#dtop [data-a],#b
 document.addEventListener('pointerdown',e=>{if(UIED||e.pointerType==='mouse')return;const el=e.target.closest&&e.target.closest(FASTSEL);if(!el)return;el._fast=performance.now();audioInit();act(el.dataset.a,el)},true);
 document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest(FASTSEL);if(el&&el._fast&&performance.now()-el._fast<800){e.stopPropagation();e.preventDefault();el._fast=0}},true);
 uiApply();
+/* layar tetap pas: ukur ulang setelah bar status/navigasi muncul-hilang, dan kembali layar penuh saat disentuh */
+const pasLagi=()=>{if(G.W)[60,300,800].forEach(t=>setTimeout(resize,t))};
+for(const ev of['fullscreenchange','visibilitychange'])document.addEventListener(ev,pasLagi);
+addEventListener('focus',pasLagi);if(window.visualViewport)visualViewport.addEventListener('resize',pasLagi);
+document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||document.fullscreenElement||matchMedia('(display-mode: fullscreen)').matches||$('splash'))return;lockLandscape()});
 requestAnimationFrame(()=>setTimeout(mulaiGame,30));
 
 </script><script>
