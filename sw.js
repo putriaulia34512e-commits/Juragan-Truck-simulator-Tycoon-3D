@@ -1,6 +1,6 @@
 /* Juragan Truk - service worker
    Kalau mengunggah versi baru ke GitHub, naikkan angka VERSI (v1 -> v2). */
-const VERSI = 'v4';
+const VERSI = 'v5';
 const CACHE = 'juragan-truk-' + VERSI;
 const FILES = [
   './index.html', './manifest.webmanifest', './cover.webp',
