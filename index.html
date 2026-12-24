@@ -6790,7 +6790,7 @@ if("serviceWorker"in navigator){addEventListener("load",()=>{navigator.serviceWo
 #adtop .item{position:absolute;left:0;top:0;visibility:hidden;width:max-content;max-width:100%}
 #adtop .item.on{position:relative;visibility:visible}
 #adtop img{display:block;width:auto;height:auto;max-width:calc(32*var(--vw,1vw));max-height:44px;border-radius:6px}
-#adtop .net{display:flex;justify-content:center;align-items:flex-start;gap:4px}
+#adtop .net{display:flex;flex-direction:column;align-items:center;gap:2px}
 #adtop button{position:absolute;top:0;right:-26px;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid #fff;background:#000c;color:#fff;font:700 14px/1 sans-serif;cursor:pointer}
 body.ada-iklan #mission{top:var(--iklan,52px)}
 </style>
@@ -6802,14 +6802,72 @@ for(const e of['pointerdown','touchstart','mousedown'])k.addEventListener(e,v=>v
 k.querySelector('button').addEventListener('click',e=>{e.stopPropagation();set(false);setTimeout(()=>set(true),10000)});
 /* di garasi turun ke bawah navbar supaya uang & jam tidak tertutup */
 const posisi=()=>{const h=document.getElementById('hubhud');k.classList.toggle('bawah',!!h&&!h.classList.contains('hidden'))};setInterval(posisi,300);
-/* iklan jaringan: tiap skrip dimuat di slotnya sendiri */
-const skrip=u=>`(function(set){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=set||{};s.src="${u}";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l)})({})`;
+/* iklan jaringan: masing-masing di iframe sendiri, supaya skripnya jalan seperti di halaman biasa dan game tidak ikut tertahan */
 const net=document.createElement('div');net.className='net';k.insertBefore(net,k.querySelector('button'));
-for(const u of["https://unfoldedtrade.com/biXzVOsmd.GUlC0-Y/W/cT/MehmF9Qu/ZuUNlkk_PxTIc/3VNOzdMbwiMEDAUatqNGz_cx3oMuzyAPwrObQN",
- "https://unfoldedtrade.com/b.XYVTsjdDGhlW0/YWWxcA/TenmJ9HuAZdUZlpk/PHTbc/3nNWzlIt5NOIT/MEtcNDz/ca3LMmjTkv5/NRwO"]){
- const slot=document.createElement('div');net.appendChild(slot);
- const sc=document.createElement('script');sc.textContent=skrip(u);slot.appendChild(sc)}
+const tutupS='<\/scr'+'ipt>';
+for(const isi of[
+ "<script>atOptions={'key':'5560fe9b4034ebc29f85a0ec7b11a4ae','format':'iframe','height':50,'width':320,'params':{}};"+tutupS+'<script data-cfasync="false" src="https://bauval.org/22/5560fe9b4034ebc29f85a0ec7b11a4ae">'+tutupS,
+ '<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/9642fe28f6534499d01fb07ec8324d42">'+tutupS+'<div id="container-9642fe28f6534499d01fb07ec8324d42"></div>']){
+ const f=document.createElement('iframe');f.title='Iklan';f.scrolling='no';f.style.cssText='border:0;width:320px;height:0;display:block;max-width:100%';
+ f.srcdoc='<!doctype html><base target="_blank"><body style="margin:0;overflow:hidden"><div id="w" style="display:flow-root">'+isi+'</div></body>';net.appendChild(f);
+ /* tinggi mengikuti isi iklan; selama kosong tingginya 0 supaya tidak menghalangi game */
+ setInterval(()=>{try{const w=f.contentDocument.getElementById('w'),ada=[...w.querySelectorAll('iframe,img,a,video')].some(e=>e.offsetHeight>1);
+  const h=(ada?w.offsetHeight:0)+'px';if(f.style.height!==h)f.style.height=h}catch(e){}},600)}
 let n=0;setInterval(()=>{const a=k.querySelectorAll(':scope>.item');n=(n+1)%a.length;a.forEach((x,i)=>x.classList.toggle('on',i===n))},4000);
 new ResizeObserver(()=>document.body.style.setProperty('--iklan',(k.offsetHeight+8)+'px')).observe(k)}
+</script>
+<style>
+/* ===== popup update ===== */
+#upd{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(6,9,13,.72);pointer-events:auto}
+#upd .kartu{width:min(460px,calc(92*var(--vw,1vw)));max-height:calc(92*var(--vh,1vh));display:flex;flex-direction:column;background:#161c25;color:#fff;border:1px solid #ffffff26;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px #000a;animation:updin .25s ease-out}
+#upd .garis{height:8px;flex:none;background:repeating-linear-gradient(135deg,#ffc61a 0 12px,#161c25 12px 24px)}
+#upd h2{margin:0;padding:12px 18px 8px;font-size:20px;line-height:1.2;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#upd h2 b{background:#ffc61a;color:#161c25;border-radius:6px;padding:2px 9px;font-size:13px;border:2px solid #fff}
+#upd ul{margin:0;padding:4px 18px 8px 34px;overflow-y:auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;font-size:13px;line-height:1.4}
+#upd li::marker{color:#ffc61a}
+#upd .oke{flex:none;margin:8px 18px 0;min-height:42px;border:0;border-radius:10px;background:#ffc61a;color:#161c25;font:800 15px/1 inherit;font-family:inherit;cursor:pointer}
+#upd .tx{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #fff6;background:#0006;color:#fff;font:700 16px/1 sans-serif;padding:0;cursor:pointer}
+#upd .bawah{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 18px 14px}
+#upd .bawah>*{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;border:2px solid #ffc61a;background:transparent;color:#ffc61a;font:800 14px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+@keyframes updin{from{opacity:0;transform:scale(.92)}}
+@media (prefers-reduced-motion:reduce){#upd .kartu{animation:none}}
+</style>
+<script>
+/* GANTI DI SINI setiap ada update: naikkan versi (popup muncul lagi 1x) dan isi daftarnya */
+const UPDATE={versi:'1.3.1',
+ donasi:'https://sociabuzz.com/dearcjre/tribe',
+ daftar:[
+ 'Rumah Sakit, Damkar, Polisi & Catatan Sipil di Desa',
+ 'Peta besar: tab Kota dan Desa',
+ 'Buka peta lebih ringan',
+ 'Penambahan Pelabuhan',
+ 'Maps pedesaan',
+ 'Fitur kena tabrak',
+ 'Popup info update']};
+{const K='updDilihat';let lama=null;try{lama=localStorage.getItem(K)}catch(e){}
+/* Update App mengikuti sw.js: kalau sw.js berubah, service worker baru dipasang lalu game dimuat ulang */
+const sw=navigator.serviceWorker;let siap=false,punya=!!(sw&&sw.controller);
+const muatUlang=()=>{try{if(S)save()}catch(e){}location.reload()};
+const tunggu=w=>new Promise(ok=>{const cek=()=>{if(w.state==='installed')w.postMessage({type:'SKIP_WAITING'});if(w.state==='activated'||w.state==='redundant'){ok(w.state==='activated');return true}};
+ if(!cek())w.addEventListener('statechange',cek);setTimeout(()=>ok(false),20000)});
+async function updateApp(b){if(siap)return muatUlang();b.disabled=true;b.textContent='Mengecek...';let teks='Gagal cek, coba lagi';
+ try{const r=sw&&await sw.getRegistration();
+  if(r){await r.update();const w=r.installing||r.waiting;
+   if(w){b.textContent='Mengunduh...';if(await tunggu(w))return muatUlang()}
+   else if(siap)return muatUlang();else teks='Sudah versi terbaru'}
+  else teks='Buka lewat link https'}catch(e){}
+ b.textContent=teks;b.disabled=false}
+function buka(){if(document.getElementById('upd'))return;const o=document.createElement('div');o.id='upd';
+o.innerHTML='<div class="kartu" role="dialog" aria-modal="true" aria-labelledby="updJ"><div class="garis"></div><h2 id="updJ"><span>New update <b>V'+UPDATE.versi+'</b></span><button type="button" class="tx" aria-label="Tutup">✕</button></h2><ul></ul><button type="button" class="oke">Oke, gas!</button><div class="bawah"><a class="don" target="_blank" rel="noopener">Donasi</a><button type="button" class="app">Update App</button></div></div>';
+for(const t of UPDATE.daftar){const li=document.createElement('li');li.textContent=t;o.querySelector('ul').appendChild(li)}
+document.getElementById('app').appendChild(o);
+const tutup=()=>{try{localStorage.setItem(K,UPDATE.versi)}catch(e){}o.remove()};
+o.querySelector('.oke').onclick=o.querySelector('.tx').onclick=tutup;
+o.querySelector('.don').href=UPDATE.donasi;
+const app=o.querySelector('.app');app.onclick=()=>updateApp(app);
+if(siap){o.querySelector('h2 span').textContent='Update baru siap';o.querySelector('ul').innerHTML='<li>Tekan Update App untuk memakai versi terbaru</li>';o.querySelector('.oke').textContent='Nanti saja';o.querySelector('.oke').onclick=o.querySelector('.tx').onclick=()=>o.remove()}}
+if(lama!==UPDATE.versi)buka();
+/* sw.js baru aktif saat game terbuka: munculkan popup */
+if(sw)sw.addEventListener('controllerchange',()=>{if(!punya){punya=true;return}siap=true;document.getElementById('upd')?.remove();buka()})}
 </script>
 </body></html>
